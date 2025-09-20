@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One element</title>
+</head>
+
+<body>
+    {{- block "item" . -}}
+    <h2>Item {{.Name}}</h2>
+    <p>Price: {{.Price}}</p>
+    <p>Quantity: {{.Quantity}}</p>
+    <p>Category: {{.Category}}</p>
+    <p>Tags:
+        {{- range .Tags }}
+        <span>{{- . -}}</span>
+        {{- else -}}
+        <em>No tags</em>
+        {{- end -}}
+    </p>
+    {{- with .Owner -}}
+    <h3>Owner: {{.Name}}</h3>
+    <p>{{.Title}}</p>
+    {{- end -}}
+    {{- end -}}
+</body>
+
+</html>

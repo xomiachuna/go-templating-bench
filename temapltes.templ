@@ -1,0 +1,53 @@
+package tbench
+
+templ AnOwner(owner *Owner) {
+    <h3>Owner: {owner.Name}</h3>
+    <p>{owner.Title}</p>
+}
+
+templ AnItem(item *Item) {
+    <h2>Item {item.Name}</h2> 
+    <p>Price: {item.Price}</p>
+    <p>Quantity: {item.Quantity}</p>
+    <p>Category: {item.Category}</p>
+    <p>Tags:
+    if len(item.Tags) > 0 {
+        for _, t := range item.Tags {
+            <span>{t}</span>
+        }
+    } else {
+        <em>No tags</em>
+    }
+    </p>
+    @AnOwner(&item.Owner)
+}
+
+templ OneItemPage(item *Item) {
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>One element</title>
+    </head>
+    <body>
+        @AnItem(item)
+    </body>
+    </html>
+}
+
+templ ManyItemsPage(items []Item) {
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>One element</title>
+    </head>
+    <body>
+        for _, item := range items {
+            @AnItem(&item)
+        }
+    </body>
+    </html>
+}
